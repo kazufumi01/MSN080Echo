@@ -2,6 +2,7 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_dsp/juce_dsp.h>
+#include "MeterDSP.h"
 #include "DelayCore.h"
 #include "SpectrumAnalyzer.h"
 #include "DemoLevel.h"
@@ -141,7 +142,8 @@ private:
     mutable juce::SpinLock readLock;
     Reading lastReading;
     std::atomic<float> inRms { -90.0f }, outRms { -90.0f }, vuLevel { -90.0f }, vuInLevel { -90.0f };
-    double msIn = 0.0, msOut = 0.0, msVu = 0.0, msVuIn = 0.0;
+    double msIn = 0.0, msOut = 0.0;
+    meter::VU vuOutL, vuOutR, vuInL, vuInR;   // needle: 300 ms mechanical VU model (MeterDSP)
     jpk::SpectrumAnalyzer anIn, anOut; std::vector<float> monoIn, monoOut;
     StemSynth synth;
     std::array<std::array<float, 16>, StemSynth::kNumVariations> demoGain {};   // per style, per stem mask: the Demo level rule (DemoLevel.h)
